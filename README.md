@@ -56,6 +56,13 @@ python physhls/agent/web/server.py        # http://127.0.0.1:5050
 
 Pick a kernel and press the green button to replay a session step by step.
 
+When a session has finished, **Download design package (.zip)** gives you the design to take away: the C source, the
+directives the agent chose (`directives.tcl`), scripts that rebuild the RTL and the layout with the same flow
+(`vitis_hls -f scripts/hls.tcl`, `scripts/run_flow.sh`), the HLS / synthesis / routing reports, the predicted and real
+congestion maps, and every step of the agent's reasoning. The same file is at `GET /api/p/design/<session>.zip`.
+Reports, RTL and layout files are included when the machine serving the page has the run folder (the EDA server);
+on other computers the package says which files to regenerate.
+
 To run the loop for real you need a Linux machine with Vitis HLS 2024.1, Yosys, OpenROAD, the Claude Code CLI and trained RouteVision models:
 
 ```bash
