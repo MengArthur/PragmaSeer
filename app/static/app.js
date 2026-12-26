@@ -788,7 +788,7 @@ function buildMethodPage() {
   const roc = Object.fromEntries(lodoBy('ROC-AUC').map((r) => [r.method, r]));
   $('methodGrid').innerHTML = S.info.methods.map((m) => {
     const t = m.test?.['ROC-AUC'], c = roc[m.name];
-    return `<div class="m-card"><div class="m-top"><span class="m-fam">${esc(m.family)}</span><span class="m-week">${esc(m.course)}</span></div>
+    return `<div class="m-card"><div class="m-top"><span class="m-fam">${esc(m.family)}</span>${m.tag ? `<span class="m-tag">${esc(m.tag)}</span>` : ''}</div>
       <h3>${esc(disp(m.name))}</h3><p>${esc(m.description)}</p>
       <div class="m-score">Vortex-small <b>${f3(t)}</b>${c ? `　三設計平均 <b>${f3(c.mean)}</b>` : ''}</div></div>`;
   }).join('');

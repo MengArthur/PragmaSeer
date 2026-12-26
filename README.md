@@ -4,7 +4,19 @@
 
 一個會自己寫 HLS pragma 的 AI agent：用 U-Net 預測繞線壅塞、把熱點追溯回 C 程式，交卷前一定用真實繞線驗證。
 
-![Agent page](docs/agent_page.jpg)
+**Author:** 林孟霆, Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU &nbsp;|&nbsp; [Slides (PDF)](slides/PragmaSeer_slides.pdf) · [Slides with the demo video (PPTX)](slides/PragmaSeer_slides.pptx) · [Demo video, 72 s](docs/demo.mp4)
+
+![The agent optimises a CNN accelerator, step by step](docs/demo.gif)
+
+*A recorded session: every round shows the agent's reasoning, the directives it changed, latency, and the predicted or real congestion map. The CNN goes from 256,091 to 480 cycles and passes real global routing.*
+
+## Highlights
+
+- **3.5x faster than the best of 36 hand-written configurations** (geometric mean over 6 kernels, 24 sessions).
+- **24 of 24 submitted designs passed real global routing.**
+- **Works on kernels it has never seen:** correlation with the real routing map is 0.77 to 0.78 on two new kernels, against 0.59 to 0.67 for the usual RUDY estimate.
+- **From hotspot to source line:** congestion is traced back to the C line, loop or array that caused it.
+- **Take the design away:** one click downloads C source, directives, rebuild scripts, reports and congestion maps.
 
 ## Why
 
@@ -56,6 +68,8 @@ python physhls/agent/web/server.py        # http://127.0.0.1:5050
 
 Pick a kernel and press the green button to replay a session step by step.
 
+![Agent page](docs/agent_page.jpg)
+
 When a session has finished, **Download design package (.zip)** gives you the design to take away: the C source, the
 directives the agent chose (`directives.tcl`), scripts that rebuild the RTL and the layout with the same flow
 (`vitis_hls -f scripts/hls.tcl`, `scripts/run_flow.sh`), the HLS / synthesis / routing reports, the predicted and real
@@ -81,6 +95,7 @@ bash physhls/server/live_batch.sh 3 1 haiku medium
 | `physhls/kernels/` | C++ kernels. The `edgecls` weights are a structural example, not a trained detector |
 | `physhls/train/` | Leave-one-kernel-out training of the congestion models |
 | `routevision/`, `app/` | The congestion predictor, first trained on CircuitNet-N14, and its own page (needs checkpoints) |
+| `slides/`, `docs/` | Slides (Chinese) and the demo video |
 | `tests/` | `pytest tests`; tests that need checkpoints are skipped |
 
 **Not included:** datasets, trained weights, raw tool output and full agent transcripts.

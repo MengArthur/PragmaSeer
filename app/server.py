@@ -55,12 +55,12 @@ UNC_EVAL = os.path.join(ROOT, 'outputs', 'uncertainty', 'uncertainty.csv')   # p
 TEST_SCORES = os.path.join(ROOT, 'outputs', 'test_scores.npz')
 UNC_TOP = 0.2               # "not sure" = among the 20 % most uncertain patches of the test design
 
-# method -> (family shown in the UI, course week)
+# method -> (family shown in the UI, tag)
 FAMILY = {
     'RUDY (EDA estimate)': ('EDA 粗估', '基準'), 'eGR (EDA estimate)': ('EDA 粗估', '基準'),
-    'OpenCV + RandomForest': ('傳統 CV + ML', 'Week 1–2'), 'MLP': ('深度學習', 'Week 2'),
-    'CNN': ('深度學習', 'Week 3'), 'Multimodal': ('深度學習', 'Week 2–3、5'), 'ViT': ('深度學習', 'Week 4'),
-    'Ensemble': ('集成', '加分'), 'U-Net': ('深度學習', 'Week 3、加分'), 'U-Net (multimodal)': ('深度學習', 'Week 3、5、加分'),
+    'OpenCV + RandomForest': ('傳統 CV + ML', ''), 'MLP': ('深度學習', ''),
+    'CNN': ('深度學習', ''), 'Multimodal': ('深度學習', ''), 'ViT': ('深度學習', ''),
+    'Ensemble': ('集成', ''), 'U-Net': ('深度學習', ''), 'U-Net (multimodal)': ('深度學習', ''),
 }
 DESIGN_TYPE = {'Vortex-small': 'GPU', 'nvdla-small': 'ML 加速器', 'openc910-1': 'RISC-V CPU'}
 
@@ -309,7 +309,7 @@ def create_app(engine=None, warm=False, disk_cache=True):
     def info():
         avail = engine.available()
         methods = [{'name': m, 'subtitle': sub, 'description': desc, 'available': m in avail,
-                    'family': FAMILY.get(m, ('', ''))[0], 'course': FAMILY.get(m, ('', ''))[1],
+                    'family': FAMILY.get(m, ('', ''))[0], 'tag': FAMILY.get(m, ('', ''))[1],
                     'gradcam': m in engine.cam_methods(),
                     'threshold': engine.thr.get(m), 'test': engine.test_results.get(m)}
                    for m, (sub, desc) in METHODS.items() if m in avail]

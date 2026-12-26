@@ -259,7 +259,7 @@ ul.plain b { color: var(--text); }
 .m-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
 .m-card .m-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .m-card .m-fam { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-.m-card .m-week { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.m-card .m-tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .m-card h3 { font-size: 15px; }
 .m-card p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-2); flex: 1; }
 .m-card .m-score { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; font-variant-numeric: tabular-nums; }
