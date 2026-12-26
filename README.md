@@ -4,7 +4,10 @@
 
 一個會自己寫 HLS pragma 的 AI agent：用 U-Net 預測繞線壅塞、把熱點追溯回 C 程式，交卷前一定用真實繞線驗證。
 
-**Author:** 林孟霆, Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU &nbsp;|&nbsp; [Slides (PDF)](slides/PragmaSeer_slides.pdf) · [Slides with the demo video (PPTX)](slides/PragmaSeer_slides.pptx) · [Demo video, 72 s](docs/demo.mp4)
+**Author:** 林孟霆 &nbsp;|&nbsp; B.S. in Computer Science, NTHU · M.S. student, College of AI, NYCU · Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU<br>
+清大資工學士 · 交大 AI 學院碩士生 · 交大電子所平行運算系統實驗室
+
+[Slides (PDF)](slides/PragmaSeer_slides.pdf) · [Slides with the demo video (PPTX)](slides/PragmaSeer_slides.pptx) · [Demo video, 72 s](docs/demo.mp4)
 
 ![The agent optimises a CNN accelerator, step by step](docs/demo.gif)
 
