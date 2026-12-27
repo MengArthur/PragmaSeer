@@ -294,7 +294,7 @@ import live                                   # noqa: E402  (imports numpy only;
 
 BUILTIN = ["gemm", "hist", "fft", "stencil", "fir", "edgecls"]
 TITLES = {"gemm": "GEMM 矩陣乘法", "hist": "Histogram 直方圖", "fft": "FFT", "stencil": "Stencil 3×3 卷積",
-          "fir": "FIR 濾波器", "edgecls": "CNN 加速器（太陽能板 IR 分類器 edgecls）"}
+          "fir": "FIR 濾波器", "edgecls": "CNN 加速器（edgecls）"}
 CUSTOM = Path(__file__).parent / "custom_kernels.json"     # kernels the user added: {name: {"title", "added"}}
 DEMOS = Path(__file__).parent / "demos.json"               # optional hand-picked demo sessions: {kernel: [session id]}
 FINAL = {"group": "B", "level": "rv_trace", "model": "haiku", "effort": "medium"}

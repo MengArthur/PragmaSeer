@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RouteVision HLS Agent</title>
+<title>PragmaSeer</title>
 <style>
 /* RouteVision: deep ink + teal route colour; large, calm type */
 :root { color-scheme: light;
@@ -90,7 +90,7 @@ body.embed .top, body.embed .rail, body.embed #kcard { display:none !important; 
     <g fill="#ffffff" opacity=".22"><rect x="7" y="7" width="7" height="7" rx="1.5"/><rect x="16.5" y="7" width="7" height="7" rx="1.5"/><rect x="26" y="16.5" width="7" height="7" rx="1.5"/><rect x="7" y="26" width="7" height="7" rx="1.5"/></g>
     <rect x="26" y="7" width="7" height="7" rx="1.5" fill="#ffb347"/>
     <path d="M10.5 29.5V20h9.5v-9.5h9.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div class="brand">RouteVision HLS Agent<small>AI 自己寫 HLS pragma，用 RouteVision 粗估壅塞，交卷前用真正的 EDA 工具繞線驗證</small></div>
+  <div class="brand">PragmaSeer<small>繞線前先預測壅塞，AI 自己寫 HLS pragma，不白跑真實繞線</small></div>
   <div class="sp"></div>
   <span id="livePill" class="pill">…</span>
 </div>
@@ -235,6 +235,8 @@ async function follow(sid) {
 }
 
 function gate(rv) {
+  const hot = rv && rv.predicted_hot_patches;
+  if (hot > 4) return `<span class="pill no">預測壅塞 ${hot} 格 → 不繞線，換一組</span>`;      // more than 4 of 64 cannot be routed
   if (!rv) return '';
   const h = rv.predicted_hot_patches, g = rv.models_disagree_patches;
   if (g == null) return `<span class="pill">粗估熱點 ${h}</span>`;

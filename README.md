@@ -1,20 +1,22 @@
 # PragmaSeer
 
-**An LLM agent that writes its own HLS pragmas, looks ahead at routing congestion, and proves every design with a real router before handing it in.**
+**An LLM agent for HLS that stops wasting real routing runs. It predicts routing congestion before the router starts: 74% fewer failed routings before the first design that works.**
 
-一個會自己寫 HLS pragma 的 AI agent：用 U-Net 預測繞線壅塞、把熱點追溯回 C 程式，交卷前一定用真實繞線驗證。
+一個會自己寫 HLS pragma 的 AI agent，核心價值是省下白跑的真實繞線：用 U-Net 在繞線前先預測壅塞、跳過繞不通的設計。找到第一個可繞線設計前，失敗的繞線從平均 2.2 次降到 0.6 次。
 
 **Author:** 林孟霆 &nbsp;|&nbsp; B.S. in Computer Science, NTHU · M.S. student, College of AI, NYCU · Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU<br>
 清大資工學士 · 交大 AI 學院碩士生 · 交大電子所平行運算系統實驗室
 
-[Slides (PDF)](slides/PragmaSeer_slides.pdf) · [Slides with the demo video (PPTX)](slides/PragmaSeer_slides.pptx) · [Demo video, 72 s](docs/demo.mp4)
+[Slides (PDF)](slides/PragmaSeer_slides.pdf) · [Slides with the demo video (PPTX)](slides/PragmaSeer_slides.pptx) · [Demo video, 39 s](docs/demo.mp4)
 
-![The agent optimises a CNN accelerator, step by step](docs/demo.gif)
+![The agent optimises a CNN accelerator and spends one real routing run](docs/demo.gif)
 
-*A recorded session: every round shows the agent's reasoning, the directives it changed, latency, and the predicted or real congestion map. The CNN goes from 256,091 to 480 cycles and passes real global routing.*
+*A recorded session on a CNN accelerator: 256,091 to 782 cycles. The agent tries 9 designs, drops the ones with predicted congestion (red), and spends **one** real routing run, which passes.*
 
 ## Highlights
 
+- **74% fewer wasted routing runs.** Before the first routable design, 0.6 real routings fail per session instead of 2.2.
+- **Right the first time.** The first real routing succeeds in 16 of 24 sessions, against 5 of 24 without the prediction.
 - **3.5x faster than the best of 36 hand-written configurations** (geometric mean over 6 kernels, 24 sessions).
 - **24 of 24 submitted designs passed real global routing.**
 - **Works on kernels it has never seen:** correlation with the real routing map is 0.77 to 0.78 on two new kernels, against 0.59 to 0.67 for the usual RUDY estimate.
@@ -22,6 +24,8 @@
 - **Take the design away:** one click downloads C source, directives, rebuild scripts, reports and congestion maps.
 
 ## Why
+
+Real routing is the slow step of the loop, and it is the only one that says whether a design works. An agent that sees only HLS reports has to spend a routing run to find out. PragmaSeer predicts the routing map in seconds, right after placement, so real routing is kept for designs that are likely to pass.
 
 HLS reports give latency and area. They do not say whether the design can be routed. An aggressive pragma can look excellent in the report and then fail in physical design. Here the agent gets that information early, and the final answer is always checked with real global routing.
 
@@ -41,6 +45,19 @@ C kernel
 "Routable" means no global-route overflow and at most 4 of 64 patches with utilisation >= 0.6.
 
 ## Results
+
+**Routing effort**, 6 kernels, 24 sessions each, the same agent (Claude Haiku) with and without the congestion prediction:
+
+| Per session | HLS reports only | With RouteVision |
+|---|---:|---:|
+| Failed routings before the first success | 2.2 | **0.6** |
+| All failed routings | 3.1 | **1.9** |
+| First real routing succeeds | 5 of 24 | **16 of 24** |
+| Designs tried | 9.3 | 9.8 |
+
+The 95% intervals for the first two rows are 59% to 85% and 23% to 49% fewer. The total number of routings is similar (4.5 and 4.1): the runs that are saved are the failing ones, and the agent uses some of them to push further. One row per session: [`routing_effort.json`](physhls/agent/results/routing_effort.json).
+
+**Speed**
 
 Workflow: Claude Haiku (medium effort) + prediction + tracing, 24 sessions. **24 of 24 submitted designs were routable.** Latency in cycles:
 
