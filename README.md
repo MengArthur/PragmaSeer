@@ -7,7 +7,7 @@
 **Author:** 林孟霆 &nbsp;|&nbsp; B.S. in Computer Science, NTHU · M.S. student, College of AI, NYCU · Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU<br>
 清大資工學士 · 交大 AI 學院碩士生 · 交大電子所平行運算系統實驗室
 
-[Slides (PDF)](slides/PragmaSeer_slides.pdf) · [Slides with the demo video (PPTX)](slides/PragmaSeer_slides.pptx) · [Demo video, 39 s](docs/demo.mp4)
+[Slides (PDF)](slides/PragmaSeer_slides.pdf) · [Slides with the demo video (PPTX)](slides/PragmaSeer_slides.pptx) · [Demo video, 43 s](docs/demo.mp4)
 
 ![The agent optimises a CNN accelerator and spends one real routing run](docs/demo.gif)
 
@@ -15,7 +15,7 @@
 
 ## Highlights
 
-- **74% fewer wasted routing runs.** Before the first routable design, 0.6 real routings fail per session instead of 2.2.
+- **74% fewer wasted routing runs.** Real routing takes up to 21 minutes, the prediction about a second. Before the first routable design, 0.6 real routings fail per session instead of 2.2.
 - **Right the first time.** The first real routing succeeds in 16 of 24 sessions, against 5 of 24 without the prediction.
 - **3.5x faster than the best of 36 hand-written configurations** (geometric mean over 6 kernels, 24 sessions).
 - **24 of 24 submitted designs passed real global routing.**
@@ -25,7 +25,7 @@
 
 ## Why
 
-Real routing is the slow step of the loop, and it is the only one that says whether a design works. An agent that sees only HLS reports has to spend a routing run to find out. PragmaSeer predicts the routing map in seconds, right after placement, so real routing is kept for designs that are likely to pass.
+**Real routing is slow: one run took up to 21 minutes here, even for a small kernel.** It is also the only step that says whether a design works, so an agent that sees only HLS reports has to spend a routing run to find out. PragmaSeer predicts the routing map in about a second, right after placement, so real routing is kept for designs that are likely to pass.
 
 HLS reports give latency and area. They do not say whether the design can be routed. An aggressive pragma can look excellent in the report and then fail in physical design. Here the agent gets that information early, and the final answer is always checked with real global routing.
 
@@ -37,7 +37,7 @@ C kernel
   -> Vitis HLS -> Yosys -> OpenROAD placement (Nangate45)         real tools, every round
   -> RouteVision U-Net ensemble predicts the routing-utilisation map
   -> hotspots are traced back to C lines, loops and arrays
-  -> ensemble members disagree? run the real router on that placement
+  -> ensemble members disagree? the agent can run the real router on that placement
   -> agent revises the directives, or finishes
   -> the submitted design must pass real global routing
 ```
