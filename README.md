@@ -15,7 +15,7 @@
 
 ## Highlights
 
-- **74% fewer wasted routing runs.** Real routing takes up to 21 minutes, the prediction about a second. Before the first routable design, 0.6 real routings fail per session instead of 2.2.
+- **74% fewer wasted routing runs.** Before the first routable design, 0.6 real routings fail per session instead of 2.2.
 - **Right the first time.** The first real routing succeeds in 16 of 24 sessions, against 5 of 24 without the prediction.
 - **3.5x faster than the best of 36 hand-written configurations** (geometric mean over 6 kernels, 24 sessions).
 - **24 of 24 submitted designs passed real global routing.**
@@ -25,7 +25,7 @@
 
 ## Why
 
-**Real routing is slow: one run took up to 21 minutes here, even for a small kernel.** It is also the only step that says whether a design works, so an agent that sees only HLS reports has to spend a routing run to find out. PragmaSeer predicts the routing map in about a second, right after placement, so real routing is kept for designs that are likely to pass.
+Real routing is slow, and it is the only step that says whether a design works. An agent that sees only HLS reports has to spend a routing run to find out. PragmaSeer predicts the routing map in seconds, right after placement, so real routing is kept for designs that are likely to pass.
 
 HLS reports give latency and area. They do not say whether the design can be routed. An aggressive pragma can look excellent in the report and then fail in physical design. Here the agent gets that information early, and the final answer is always checked with real global routing.
 
